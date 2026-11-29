@@ -146,12 +146,12 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// La documentación también se abre desde el panel de la aplicación publicada.
+app.UseSwagger();
+app.UseSwaggerUI(options =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+    options.SwaggerEndpoint("v1/swagger.json", "ADSPORT API v1");
+});
 
 // Publica el frontend creado con HTML, CSS y JavaScript desde wwwroot.
 app.UseDefaultFiles();
