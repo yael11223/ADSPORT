@@ -1,17 +1,18 @@
 ﻿/* ==========================================================
    ADSPORT - REGISTRO DE USUARIO
-   Estética unificada con LoginUsuario.css
+   Formulario y verificación con fondo blanco
    ========================================================== */
 
 :root {
     --naranja: #ff6a00;
     --naranja-oscuro: #e85f00;
-    --negro: #080808;
+    --negro: #171717;
     --blanco: #ffffff;
-    --gris: #b5b5b5;
-    --borde: #363636;
+    --gris: #777777;
+    --fondo: #f6f7f9;
+    --borde: #e8e8e8;
     --verde: #22a06b;
-    --rojo: #ff5c6c;
+    --rojo: #dc3545;
     --font-titulo: "Barlow Condensed", sans-serif;
     --font-cuerpo: "Inter", Arial, Helvetica, sans-serif;
 }
@@ -32,8 +33,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: var(--negro);
-    color: var(--blanco);
+    background: var(--fondo);
+    color: var(--negro);
     font-family: var(--font-cuerpo);
 }
 
@@ -57,11 +58,11 @@ a {
     min-height: 680px;
     display: grid;
     grid-template-columns: 1.4fr 0.9fr;
-    border: 1px solid #333;
+    border: 1px solid var(--borde);
     border-radius: 22px;
     overflow: hidden;
-    background: var(--negro);
-    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+    background: var(--blanco);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.08);
 }
 
 /* ==========================================================
@@ -69,6 +70,7 @@ a {
    ========================================================== */
 
 .presentacion {
+    color: var(--blanco);
     padding: 65px;
     display: flex;
     flex-direction: column;
@@ -194,8 +196,8 @@ a {
 .panel-formulario {
     min-width: 0;
     padding: 55px;
-    border-left: 1px solid rgba(255, 106, 0, 0.35);
-    background: radial-gradient(circle at 100% 0%, rgba(255, 106, 0, 0.12), transparent 38%), linear-gradient(160deg, #191919, #0c0c0c);
+    border-left: 1px solid var(--borde);
+    background: var(--blanco);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -209,7 +211,7 @@ a {
 }
 
     .encabezado .etiqueta {
-        color: #d2d2d2;
+        color: #777777;
     }
 
     .encabezado h2 {
@@ -258,7 +260,7 @@ a {
         flex: 1;
         height: 2px;
         margin: 0 8px;
-        background: #2c2c2c;
+        background: var(--borde);
         content: "";
     }
 
@@ -268,10 +270,10 @@ a {
     height: 28px;
     flex-shrink: 0;
     place-items: center;
-    border: 1px solid #3c3c3c;
+    border: 1px solid #dedede;
     border-radius: 50%;
-    background: #1d1d1d;
-    color: #888;
+    background: var(--fondo);
+    color: #777777;
     transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -329,7 +331,7 @@ a {
     font-style: italic;
     letter-spacing: 0.3px;
     text-transform: uppercase;
-    color: var(--blanco);
+    color: var(--negro);
 }
 
 .descripcion-formulario {
@@ -370,7 +372,7 @@ a {
     .campo label {
         display: block;
         margin-bottom: 10px;
-        color: var(--blanco);
+        color: var(--negro);
         font-size: 12px;
         font-weight: bold;
     }
@@ -384,10 +386,10 @@ a {
         min-width: 0;
         height: 52px;
         padding: 0 16px;
-        border: 1px solid #404040;
+        border: 1px solid #dedede;
         border-radius: 11px;
-        background: #202020;
-        color: var(--blanco);
+        background: var(--blanco);
+        color: var(--negro);
         font-size: 14px;
         outline: none;
         transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -398,21 +400,21 @@ a {
         }
 
         .campo input:focus {
-            background: #252525;
+            background: #fffaf6;
             border-color: var(--naranja);
             box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.15);
         }
 
 .ayuda-campo {
     margin-top: 6px;
-    color: #8e8e8e;
+    color: #707070;
     font-size: 11px;
     line-height: 1.5;
 }
 
 .texto-ayuda {
     margin-top: 12px;
-    color: #9e9e9e;
+    color: #777777;
     font-size: 12px;
     line-height: 1.6;
     text-align: left;
@@ -443,7 +445,7 @@ a {
 .aviso-correo strong {
     display: block;
     margin-bottom: 4px;
-    color: var(--blanco);
+    color: var(--negro);
     font-size: 12px;
 }
 
@@ -510,10 +512,10 @@ a {
     min-height: 46px;
     margin-top: 10px;
     padding: 0 18px;
-    border: 1px solid #404040;
+    border: 1px solid #dedede;
     border-radius: 11px;
     background: transparent;
-    color: #bdbdbd;
+    color: #555555;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -536,9 +538,9 @@ a {
 .contenedor-reenvio {
     margin-top: 20px;
     padding: 18px;
-    border: 1px solid #333;
+    border: 1px solid #ffe0cb;
     border-radius: 11px;
-    background: #141414;
+    background: #fff8f3;
     text-align: center;
 }
 
@@ -583,9 +585,9 @@ a {
     }
 
     .boton-reenviar:disabled {
-        border-color: #333;
-        background: #222;
-        color: #666;
+        border-color: #dedede;
+        background: #e9e9e9;
+        color: #777;
         cursor: not-allowed;
         opacity: 0.85;
     }
@@ -597,15 +599,15 @@ a {
 .requisitos-password {
     margin-top: 18px;
     padding: 16px;
-    border: 1px solid #333;
+    border: 1px solid var(--borde);
     border-radius: 11px;
-    background: #141414;
+    background: #fafafa;
     text-align: left;
 }
 
     .requisitos-password > p {
         margin-bottom: 10px;
-        color: var(--blanco);
+        color: var(--negro);
         font-size: 12px;
         font-weight: 700;
     }
@@ -654,10 +656,10 @@ a {
 .mensaje-error {
     margin-top: 15px;
     padding: 12px 14px;
-    border: 1px solid rgba(255, 92, 108, 0.4);
+    border: 1px solid #f3c4c9;
     border-radius: 9px;
-    background: rgba(255, 92, 108, 0.12);
-    color: #ff8a96;
+    background: #fff1f2;
+    color: #b42335;
     font-size: 12px;
     line-height: 1.6;
     text-align: left;
@@ -708,13 +710,13 @@ a {
     .separador::after {
         content: "";
         height: 1px;
-        background: #333;
+        background: var(--borde);
         flex: 1;
     }
 
 .registro {
     text-align: center;
-    color: #bdbdbd;
+    color: #666666;
     font-size: 12px;
     line-height: 1.8;
 }
@@ -726,9 +728,9 @@ a {
     width: 100%;
     padding: 14px 16px;
     margin-top: 14px;
-    border: 1px solid #484848;
+    border: 1px solid #dedede;
     border-radius: 11px;
-    color: var(--blanco);
+    color: var(--negro);
     font-weight: bold;
     text-decoration: none;
     transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
@@ -757,7 +759,7 @@ a {
     align-items: center;
     gap: 9px;
     margin-top: 28px;
-    color: #aaa;
+    color: #777777;
     font-size: 11px;
 }
 
@@ -766,7 +768,7 @@ a {
 }
 
 /* ==========================================================
-   VENTANA MODAL DE ENVÍO DE CÓDIGO (MODO OSCURO)
+   VENTANA MODAL DE ENVÍO DE CÓDIGO
    ========================================================== */
 
 .ventana-envio {
@@ -776,7 +778,7 @@ a {
     display: grid;
     place-items: center;
     padding: 22px;
-    background: rgba(0, 0, 0, 0.78);
+    background: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     animation: entradaPanel 0.2s ease both;
@@ -790,12 +792,12 @@ a {
 .ventana-envio-contenido {
     width: min(100%, 395px);
     padding: 36px 28px;
-    border: 1px solid #363636;
+    border: 1px solid var(--borde);
     border-radius: 20px;
-    background: linear-gradient(160deg, #1b1b1b, #0e0e0e);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    background: var(--blanco);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
     text-align: center;
-    color: var(--blanco);
+    color: var(--negro);
 }
 
 .animacion-envio {
@@ -831,7 +833,7 @@ a {
     font-weight: 900;
     font-style: italic;
     text-transform: uppercase;
-    color: var(--blanco);
+    color: var(--negro);
 }
 
 .ventana-envio-contenido p {
@@ -919,7 +921,7 @@ a {
     z-index: 99999;
     display: grid;
     place-items: center;
-    background: radial-gradient(circle at center, rgba(255, 106, 0, 0.12), transparent 35%), #080808;
+    background: radial-gradient(circle at center, rgba(255, 106, 0, 0.06), transparent 35%), #ffffff;
     transition: opacity 0.65s ease, visibility 0.65s ease;
 }
 
@@ -953,7 +955,7 @@ a {
 }
 
 .loader-contenido h2 {
-    color: white;
+    color: var(--negro);
     font-family: var(--font-titulo);
     font-size: 38px;
     font-style: italic;
@@ -967,7 +969,7 @@ a {
 
 .loader-contenido p {
     margin-top: 16px;
-    color: #c5c5c5;
+    color: #666666;
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -979,7 +981,7 @@ a {
     margin-top: 32px;
     overflow: hidden;
     border-radius: 10px;
-    background: #292929;
+    background: #eeeeee;
 }
 
 .loader-progreso {

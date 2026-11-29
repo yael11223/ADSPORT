@@ -1,7 +1,7 @@
-﻿/* ==========================================================
+/* ==========================================================
    ADSPORT — NOSOTROS
    PREMIUM SPORTS EXPERIENCE
-   Bootstrap 5 + GSAP + ScrollTrigger
+   Bootstrap 5
    ========================================================== */
 
 /* ==========================================================
@@ -172,119 +172,6 @@ body.nosotros-page {
 }
 
 /* ==========================================================
-   03. PANTALLA DE CARGA
-   ========================================================== */
-
-.page-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #050505;
-    transition: opacity 0.9s var(--ease-premium), visibility 0.9s;
-}
-
-    .page-loader.is-hidden {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-    }
-
-.loader-inner {
-    width: min(85%, 400px);
-    text-align: center;
-}
-
-.loader-logo {
-    font-family: var(--font-display);
-    font-size: clamp(60px, 12vw, 110px);
-    font-weight: 900;
-    letter-spacing: -3px;
-    line-height: 1;
-    animation: loaderLogoEnter 1s var(--ease-premium) both;
-}
-
-    .loader-logo span {
-        color: var(--ads-orange);
-    }
-
-.loader-line {
-    width: 100%;
-    height: 3px;
-    margin-top: 35px;
-    overflow: hidden;
-    background: #333;
-}
-
-.loader-line-progress {
-    width: 0;
-    height: 100%;
-    background: var(--ads-orange);
-    box-shadow: 0 0 20px var(--ads-orange);
-    animation: loaderLine 2.2s ease forwards;
-}
-
-.loader-message {
-    margin-top: 20px;
-    color: #aaa;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.loader-percentage {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--ads-orange);
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 800;
-}
-
-/* ==========================================================
-   04. CURSOR PERSONALIZADO
-   ========================================================== */
-
-.custom-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 9998;
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--ads-orange);
-    border-radius: 50%;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate3d(-100px, -100px, 0);
-    transition: width 0.25s, height 0.25s, background 0.25s, opacity 0.25s;
-    mix-blend-mode: difference;
-}
-
-    .custom-cursor.is-visible {
-        opacity: 1;
-    }
-
-    .custom-cursor.is-hovering {
-        width: 65px;
-        height: 65px;
-        background: #ff6a0033;
-    }
-
-.cursor-inner {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--ads-orange);
-    transform: translate(-50%, -50%);
-}
-
-/* ==========================================================
    05. BARRA DE PROGRESO
    ========================================================== */
 
@@ -299,7 +186,9 @@ body.nosotros-page {
 }
 
 .page-progress-bar {
-    width: 0%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
     height: 100%;
     background: linear-gradient( 90deg, #ff6a00, #ffb266 );
     box-shadow: 0 0 15px #ff6a0088;
@@ -472,7 +361,6 @@ body.nosotros-page {
     border-radius: 50%;
     filter: blur(90px);
     opacity: 0.55;
-    transform: translate3d(0, 0, 0);
 }
 
 .glow-red {
@@ -638,7 +526,6 @@ body.nosotros-page {
     width: min(100%, 680px);
     aspect-ratio: 1;
     transform-style: preserve-3d;
-    will-change: transform;
 }
 
 .sports-image {
@@ -646,11 +533,11 @@ body.nosotros-page {
     z-index: 5;
     display: block;
     width: 100%;
+    height: auto;
     max-height: 650px;
     object-fit: contain;
     filter: drop-shadow( 0 35px 35px #0008 );
     transform-origin: center;
-    will-change: transform;
 }
 
 .object-glow {
@@ -660,7 +547,7 @@ body.nosotros-page {
     border-radius: 50%;
     background: #ffffff33;
     filter: blur(70px);
-    animation: glowPulse 5s ease-in-out infinite;
+    opacity: 0.6;
 }
 
 /* ==========================================================
@@ -1188,7 +1075,6 @@ body.nosotros-page {
     line-height: 0.9;
     text-transform: uppercase;
     text-shadow: 0 10px 30px #0008;
-    will-change: transform;
 }
 
 .word-one {
@@ -1421,28 +1307,6 @@ body.nosotros-page {
    24. ANIMACIONES CSS
    ========================================================== */
 
-@keyframes loaderLogoEnter {
-    from {
-        opacity: 0;
-        transform: translateY(30px) scale(0.9);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes loaderLine {
-    from {
-        width: 0%;
-    }
-
-    to {
-        width: 100%;
-    }
-}
-
 @keyframes boxingFloat {
     0%, 100% {
         transform: translateY(0) rotate(-5deg);
@@ -1470,18 +1334,6 @@ body.nosotros-page {
 
     50% {
         transform: translateY(-25px) rotate(8deg);
-    }
-}
-
-@keyframes glowPulse {
-    0%, 100% {
-        opacity: 0.4;
-        transform: scale(0.9);
-    }
-
-    50% {
-        opacity: 0.8;
-        transform: scale(1.15);
     }
 }
 
@@ -1560,46 +1412,30 @@ body.nosotros-page {
 }
 
 /* ==========================================================
-   25. CLASES PARA ANIMACIONES CON GSAP
+   25. ANIMACIONES DE LAS SECCIONES VISIBLES
    ========================================================== */
 
-[data-reveal] {
-    will-change: transform, opacity;
+#nosotros > section {
+    --section-animation-state: paused;
 }
 
-.split-title {
-    overflow: visible;
+#nosotros > section.is-in-view {
+    --section-animation-state: running;
 }
 
+body.nosotros-page.animations-paused #nosotros > section {
+    --section-animation-state: paused;
+}
+
+#nosotros :is(.sports-image, .object-orbit, .tennis-ring, .basketball-ring,
+    .scroll-line, .marquee-track, .lifestyle-marquee-track) {
+    animation-play-state: var(--section-animation-state, paused);
+}
+
+.split-title,
 .title-line {
     overflow: visible;
 }
-
-.title-word {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-}
-
-.title-word-inner {
-    display: inline-block;
-    will-change: transform;
-}
-
-.char {
-    display: inline-block;
-    will-change: transform, opacity;
-}
-
-.gsap-reveal {
-    opacity: 0;
-    transform: translateY(45px);
-}
-
-    .gsap-reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
 
 /* ==========================================================
    26. TABLETS
@@ -1919,10 +1755,6 @@ body.nosotros-page {
         flex-direction: column;
         align-items: flex-start;
     }
-
-    .custom-cursor {
-        display: none;
-    }
 }
 
 /* ==========================================================
@@ -1930,10 +1762,6 @@ body.nosotros-page {
    ========================================================== */
 
 @media (hover: none), (pointer: coarse) {
-
-    .custom-cursor {
-        display: none;
-    }
 
     .story-button:hover,
     .join-button:hover {
@@ -1959,20 +1787,5 @@ body.nosotros-page {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
-    }
-
-    .sports-image,
-    .lifestyle-word,
-    [data-reveal] {
-        will-change: auto;
-    }
-
-    .gsap-reveal {
-        opacity: 1;
-        transform: none;
-    }
-
-    .custom-cursor {
-        display: none;
     }
 }

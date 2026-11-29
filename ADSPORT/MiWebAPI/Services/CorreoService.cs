@@ -89,14 +89,14 @@ namespace ADSPORT.Services
     <title>Verificación ADSPORT</title>
 </head>
 
-<body style='margin:0;padding:0;background-color:#eeeeee;
+<body style='margin:0;padding:0;background-color:#f6f7f9;
              font-family:Arial,Helvetica,sans-serif;'>
 
     <table role='presentation'
            width='100%'
            cellpadding='0'
            cellspacing='0'
-           style='background-color:#eeeeee;'>
+           style='background-color:#f6f7f9;'>
 
         <tr>
             <td align='center'
@@ -113,13 +113,14 @@ namespace ADSPORT.Services
 
                     <tr>
                         <td align='center'
-                            style='background-color:#111111;
+                            style='background-color:#ffffff;
+                                   border-bottom:1px solid #eeeeee;
                                    padding:35px 20px 20px;'>
 
                             <div style='font-size:36px;
                                         font-weight:900;
                                         letter-spacing:-1px;
-                                        color:#ffffff;'>
+                                        color:#171717;'>
 
                                 AD<span style='color:#ff6500;'>
                                 SPORT</span>
@@ -129,7 +130,7 @@ namespace ADSPORT.Services
                             <p style='margin:12px 0 0;
                                       font-size:11px;
                                       letter-spacing:3px;
-                                      color:#bbbbbb;'>
+                                      color:#777777;'>
 
                                 TU ESFUERZO. TU HISTORIA.
 
@@ -141,7 +142,7 @@ namespace ADSPORT.Services
                     <!-- BANNER OPCIONAL -->
 
                     <tr>
-                        <td style='background-color:#111111;
+                        <td style='background-color:#ffffff;
                                    padding:0;'>
 
                             __BANNER__
@@ -258,11 +259,12 @@ namespace ADSPORT.Services
 
                     <tr>
                         <td align='center'
-                            style='background-color:#111111;
+                            style='background-color:#ffffff;
+                                   border-top:1px solid #eeeeee;
                                    padding:28px 20px;'>
 
                             <p style='margin:0 0 9px;
-                                      color:#bbbbbb;
+                                      color:#777777;
                                       font-size:12px;'>
 
                                 © ADSPORT. Todos los derechos reservados.
