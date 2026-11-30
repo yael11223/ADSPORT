@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
             acciones.append(editar, disponibilidad, eliminar);
-            const asistencia = elemento("a", "trainer-button", "Alumnos y asistencia");
+            const asistencia = elemento("a", "trainer-button", "Alumnos y asistencia QR");
             asistencia.href = "/asistencia.html?idClase=" + encodeURIComponent(clase.idClase);
             acciones.append(asistencia);
             tarjeta.append(acciones);

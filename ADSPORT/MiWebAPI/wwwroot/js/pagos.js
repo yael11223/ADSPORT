@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("ayudaPago").textContent = !autenticado ? "Inicia sesión desde el acceso de usuarios para pagar." :
             semana.precio <= 0 ? "Esta clase no requiere un pago. Consulta al club para inscribirte." :
             semana.cuposDisponibles === 0 ? "Esta semana ya no tiene cupos. Selecciona otra semana." :
-            !semana.puedePagar ? "Las sesiones de esta semana ya comenzaron. Selecciona otra semana." : !configurado ? motivoPago :
+            !semana.puedePagar ? "Todas las sesiones de esta semana ya terminaron. Selecciona otra semana." : !configurado ? motivoPago :
             !$("aceptarPoliticas").checked ? "Lee y acepta las políticas para habilitar el pago de esta clase y semana." :
             modoLocal ? "El pago se abrirá en otra pestaña. Vuelve aquí para consultar la confirmación y tu QR." :
             "Elige tu forma de pago en Mercado Pago. La inscripción queda pendiente hasta confirmar el pago.";

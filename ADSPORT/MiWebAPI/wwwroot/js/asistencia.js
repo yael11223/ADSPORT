@@ -21,9 +21,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const sesion = () => vista?.sesiones[Number($("sesionAsistencia").value)];
     function controles() {
-        const abierta = !ocupado && sesion()?.puedeRegistrar === true;
-        $("abrirCamara").disabled = !abierta || iniciandoCamara;
-        $("camaraAsistencia").disabled = !abierta || iniciandoCamara;
+        const puedeUsarCamara = !ocupado && !!vista;
+        $("abrirCamara").disabled = !puedeUsarCamara || iniciandoCamara;
+        $("abrirCamara").textContent = sesion()?.puedeRegistrar ? "ABRIR CÁMARA" : "PROBAR CÁMARA";
+        $("camaraAsistencia").disabled = !puedeUsarCamara || iniciandoCamara;
         for (const id of ["semanaAsistencia", "semanaAnterior", "semanaSiguiente", "actualizarAsistencia"]) $(id).disabled = ocupado;
         $("sesionAsistencia").disabled = ocupado || !vista?.sesiones.length;
     }
@@ -34,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("presentesAsistencia").textContent = presentes;
         $("pendientesAsistencia").textContent = alumnos.filter(a => a.accesoActivo && !a.presente).length;
         $("ventanaAsistencia").textContent = s ? `${fecha(s.fecha)} · ${s.horaInicio}–${s.horaFin} · ${s.cancha || "Cancha por confirmar"}. ` +
-            (s.puedeRegistrar ? "REGISTRO ABIERTO. Captura el QR para registrar la asistencia y utilizar el acceso de esta sesión." : "Registro cerrado. Abre 30 minutos antes de esta sesión y cierra al terminarla, en horario de Ciudad de México.") : "La clase no tiene sesiones disponibles. Consulta su publicación y horarios desde tu panel.";
+            (s.puedeRegistrar ? "REGISTRO ABIERTO. Captura el QR para registrar la asistencia y utilizar el acceso de esta sesión." : "Registro cerrado. Abre 30 minutos antes de esta sesión y cierra al terminarla, en horario de Ciudad de México. Puedes probar la cámara mientras esperas.") : "La clase no tiene sesiones disponibles. Consulta su publicación y horarios desde tu panel. Puedes probar la cámara.";
         const lista = $("listaAlumnosAsistencia"); lista.replaceChildren();
         const filtro = $("buscarAlumnoAsistencia").value.trim().toLocaleLowerCase("es");
         for (const a of alumnos.filter(a => a.nombre.toLocaleLowerCase("es").includes(filtro))) {
@@ -94,7 +95,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     function validar(codigo) {
         const s = sesion(); if (ocupado) return;
-        if (!s?.puedeRegistrar) { aviso("Selecciona una sesión con el registro abierto.", true); return; }
+        if (!s?.puedeRegistrar) {
+            aviso("La cámara detectó un QR. Esta lectura es una prueba y no registra asistencia. Selecciona una sesión y realiza el registro desde 30 minutos antes de su inicio y hasta que termine.");
+            return;
+        }
         return registrar("POST", `/api/Entrenador/clases/${clase}/acceso`, { codigoAcceso: codigo, fecha: s.fecha, horaInicio: s.horaInicio });
     }
     function detenerCamara() {
@@ -132,7 +136,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return error.message || "No fue posible iniciar la cámara. Revisa sus permisos y vuelve a intentarlo.";
     }
     async function abrirCamara() {
-        if (!sesion()?.puedeRegistrar || ocupado) return;
+        if (!vista || ocupado) return;
+        // Al abrir, actualizar la ventana de registro aunque la página lleve tiempo abierta.
+        if (!await cargar(true) || document.hidden) return;
         detenerCamara(); const turno = turnoCamara;
         iniciandoCamara = true; controles(); aviso(""); $("resultadoAccesoAsistencia").hidden = true;
         $("abrirCamara").hidden = true; $("cerrarCamara").hidden = false;
@@ -154,7 +160,9 @@ document.addEventListener("DOMContentLoaded", () => {
             $("contenedorCamara").hidden = false; await video.play();
             if (turno !== turnoCamara) return;
             iniciandoCamara = false; controles();
-            $("estadoCamaraAsistencia").textContent = "Cámara activa. Acerca el QR completo, mantén la imagen estable y evita reflejos.";
+            $("estadoCamaraAsistencia").textContent = sesion()?.puedeRegistrar
+                ? "Cámara activa. Acerca el QR completo, mantén la imagen estable y evita reflejos."
+                : "Prueba de cámara activa. Puedes comprobar la lectura del QR; la asistencia se registra únicamente dentro del horario de la sesión.";
             listarCamaras(turno);
             nueva.getVideoTracks().forEach(pista => pista.addEventListener("ended", () => {
                 if (turno === turnoCamara) { detenerCamara(); aviso("La cámara se desconectó. Conéctala e inicia otra captura.", true); }
