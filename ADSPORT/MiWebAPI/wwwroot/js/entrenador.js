@@ -1,6 +1,8 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+    const conexion = window.ADSPORTConexion;
+    window.addEventListener("adsport:perfil-actualizado",evento=>mostrarPerfil(evento.detail));
     const porId = (id) => document.getElementById(id);
     const dias = ["", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
     const moneda = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
@@ -27,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function aviso(id, texto, error = false) {
+        if (error) texto = conexion.mensajeError(new Error(texto));
         const nodo = porId(id);
         nodo.textContent = texto;
         nodo.hidden = !texto;
@@ -34,30 +37,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function solicitar(ruta, opciones = {}) {
-        let respuesta;
         try {
-            respuesta = await fetch(ruta, { credentials: "same-origin", cache: "no-store", ...opciones });
-        } catch {
-            throw new Error("No fue posible conectar con ADSPORT. Revisa tu conexión e intenta nuevamente.");
-        }
-        const datos = await respuesta.json().catch(() => null);
-        if (respuesta.status === 401) {
-            porId("panelEntrenador").hidden = true;
-            window.location.replace("/loginEntrenador.html");
-            throw new Error("Tu sesión terminó. Inicia sesión nuevamente.");
-        }
-        if (!respuesta.ok) {
-            if (respuesta.status === 403) {
+            return await conexion.solicitar(ruta, opciones);
+        } catch (error) {
+            if (error.status === 401) {
+                porId("panelEntrenador").hidden = true;
+                window.location.replace("/loginEntrenador.html");
+                throw new Error("Tu sesión terminó. Inicia sesión nuevamente.");
+            }
+            if (error.status === 403) {
                 porId("panelEntrenador").hidden = true;
                 porId("accesoEntrenador").hidden = false;
             }
-            const errores = datos?.errors ? Object.values(datos.errors).flat().join(" ") : "";
-            throw new Error(datos?.respuesta || errores || (respuesta.status === 403
-                ? "Esta cuenta no tiene acceso activo de entrenador. Inicia sesión con tus credenciales de entrenador."
-                : "No fue posible completar la solicitud. Intenta nuevamente."));
+            throw error;
         }
-        if (datos === null) throw new Error("ADSPORT no devolvió una respuesta válida.");
-        return datos;
     }
 
     async function modificar(ruta, metodo, datos) {
@@ -117,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tarjeta.append(superior, elemento("h3", "", clase.nombreClase || "Clase sin nombre"),
                 elemento("p", "trainer-class__description", clase.descripcion || "Agrega una descripción al editar esta clase."));
             const detalles = elemento("div", "trainer-class__details");
-            detalles.append(elemento("span", "", clase.precio === null || clase.precio === undefined ? "Precio por completar" : moneda.format(clase.precio) + " / clase"),
+            detalles.append(elemento("span", "", clase.precio === null || clase.precio === undefined ? "Precio por completar" : moneda.format(clase.precio) + " / semana"),
                 elemento("span", "", (Number(clase.alumnosInscritos) || 0) + " alumnos inscritos"),
                 elemento("span", "", clase.cupoMaximo ? "Capacidad: " + clase.cupoMaximo : "Capacidad por completar"));
             if (clase.cuposDisponibles !== null && clase.cuposDisponibles !== undefined) detalles.append(elemento("span", "", clase.cuposDisponibles + " cupos disponibles"));
@@ -167,6 +160,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
             acciones.append(editar, disponibilidad, eliminar);
+            const asistencia = elemento("a", "trainer-button", "Alumnos y asistencia");
+            asistencia.href = "/asistencia.html?idClase=" + encodeURIComponent(clase.idClase);
+            acciones.append(asistencia);
             tarjeta.append(acciones);
             lista.append(tarjeta);
         });
@@ -435,7 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cargando = true;
         porId("btnActualizarEntrenador").disabled = true;
         porId("btnNuevaClase").disabled = true;
-        aviso("avisoEntrenador", "Cargando tu panel…");
+        aviso("avisoEntrenador", conexion.textos.conectando);
         porId("accesoEntrenador").hidden = true;
         try {
             const perfil = await solicitar("/api/Entrenador/perfil");

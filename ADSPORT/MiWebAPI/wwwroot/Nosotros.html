@@ -46,7 +46,7 @@
          ESTILOS PERSONALIZADOS
     ====================================================== -->
 
-    <link rel="stylesheet" href="css/Nosotros.css">
+    <link rel="stylesheet" href="css/Nosotros.css?v=2">
     <link rel="stylesheet" href="/css/componentes.css">
 
 </head>
@@ -56,57 +56,15 @@
 
 
     <!-- =====================================================
-         1. PANTALLA DE CARGA
+         ENCABEZADO
     ====================================================== -->
     <div id="contenedor-header"></div>
-
-    <div class="page-loader" id="pageLoader">
-
-        <div class="loader-inner">
-
-            <div class="loader-logo">
-
-                AD<span>SPORT</span>
-
-            </div>
-
-            <div class="loader-line">
-
-                <div class="loader-line-progress"></div>
-
-            </div>
-
-            <p class="loader-message">
-                PREPARANDO LA EXPERIENCIA
-            </p>
-
-            <span class="loader-percentage" id="loaderPercentage">
-                0%
-            </span>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =====================================================
-         2. CURSOR PERSONALIZADO
-    ====================================================== -->
-
-    <div class="custom-cursor" id="customCursor" aria-hidden="true">
-
-        <div class="cursor-inner"></div>
-
-    </div>
-
-
 
     <!-- =====================================================
          3. INDICADOR DE PROGRESO
     ====================================================== -->
 
-    <div class="page-progress">
+    <div class="page-progress" aria-hidden="true">
 
         <div class="page-progress-bar"
              id="pageProgressBar"></div>
@@ -236,8 +194,7 @@
 
                     <div class="col-12 col-lg-6 story-image-column">
 
-                        <div class="sports-object boxing-object"
-                             data-parallax="0.25">
+                        <div class="sports-object boxing-object">
 
                             <div class="object-glow"></div>
 
@@ -249,6 +206,8 @@
                             <img src="img/nosotros/boxeo.png"
                                  alt="Guantes de boxeo negros"
                                  class="sports-image boxing-image"
+                                 width="1200" height="1200"
+                                 decoding="async" fetchpriority="high"
                                  loading="eager">
 
 
@@ -413,8 +372,7 @@
 
                     <div class="col-12 col-lg-6 story-image-column">
 
-                        <div class="sports-object tennis-object"
-                             data-parallax="0.35">
+                        <div class="sports-object tennis-object">
 
                             <div class="object-glow"></div>
 
@@ -426,6 +384,7 @@
                             <img src="img/nosotros/tenis.png"
                                  alt="Pelota de tenis"
                                  class="sports-image tennis-image"
+                                 width="512" height="512" decoding="async"
                                  loading="lazy">
 
 
@@ -613,8 +572,7 @@
 
                     <div class="col-12 col-lg-6 story-image-column">
 
-                        <div class="sports-object basketball-object"
-                             data-parallax="0.3">
+                        <div class="sports-object basketball-object">
 
                             <div class="object-glow"></div>
 
@@ -624,6 +582,7 @@
                             <img src="img/nosotros/baloncesto.png"
                                  alt="Balón de baloncesto"
                                  class="sports-image basketball-image"
+                                 width="900" height="900" decoding="async"
                                  loading="lazy">
 
                         </div>
@@ -1067,18 +1026,15 @@
 
                         <div class="lifestyle-words">
 
-                            <span class="lifestyle-word word-one"
-                                  data-parallax="0.2">
+                            <span class="lifestyle-word word-one">
                                 ENTRENA
                             </span>
 
-                            <span class="lifestyle-word word-two"
-                                  data-parallax="0.4">
+                            <span class="lifestyle-word word-two">
                                 CONECTA
                             </span>
 
-                            <span class="lifestyle-word word-three"
-                                  data-parallax="0.3">
+                            <span class="lifestyle-word word-three">
                                 SUPÉRATE
                             </span>
 
@@ -1129,6 +1085,7 @@
                 <img src="img/nosotros/comunidad.jpg"
                      alt=""
                      class="join-background-image"
+                     width="736" height="920" decoding="async"
                      loading="lazy">
 
                 <div class="join-background-overlay"></div>
@@ -1231,41 +1188,13 @@
 
 
     <!-- =====================================================
-         12. BOOTSTRAP JAVASCRIPT
+         JAVASCRIPT
     ====================================================== -->
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-            defer></script>
+    <script src="js/Nosotros.js?v=2" defer></script>
+    <script src="/js/layout.js?v=9" defer></script>
 
-
-
-    <!-- =====================================================
-         13. GSAP
-         MOTOR DE ANIMACIONES
-    ====================================================== -->
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
-            defer></script>
-
-
-
-    <!-- =====================================================
-         14. SCROLLTRIGGER
-         ANIMACIONES CONTROLADAS POR SCROLL
-    ====================================================== -->
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"
-            defer></script>
-
-
-
-    <!-- =====================================================
-         15. JAVASCRIPT PERSONALIZADO
-    ====================================================== -->
-
-    <script src="js/Nosotros.js" defer></script>
-    <script src="/js/layout.js?v=1"></script>
-
+<script src="/js/precarga.js?v=1" defer></script>
 </body>
 
 </html>
