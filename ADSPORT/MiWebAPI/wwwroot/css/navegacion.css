@@ -1,0 +1,72 @@
+/* Regreso entre paginas: mismo control en movil y escritorio. */
+a.adsport-volver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 7px 14px 7px 8px;
+    border: 1px solid #424242;
+    border-radius: 999px;
+    background: #151515;
+    color: #fff;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .5px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+a.adsport-volver:hover {
+    background: #24201b;
+    border-color: #ff6a00;
+    color: #fff;
+}
+
+a.adsport-volver:focus-visible {
+    outline: 2px solid #ff6a00;
+    outline-offset: 4px;
+}
+
+.adsport-volver__icono {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ff6a00;
+    color: #fff;
+    flex: 0 0 28px;
+}
+
+.adsport-volver__icono svg {
+    display: block;
+}
+
+.adsport-nav-marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+a.adsport-volver--formulario {
+    align-self: flex-start;
+    margin-bottom: 24px;
+}
+
+.adsport-dashboard .adsport-navbar--regreso {
+    flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.adsport-volver { transition: none; }
+}

@@ -18,16 +18,21 @@
     <link rel="stylesheet" href="/css/styles.css?v=5">
     <link rel="stylesheet" href="/css/animaciones.css?v=1">
     <link rel="stylesheet" href="/css/marca.css?v=1">
+    <link rel="stylesheet" href="/css/navegacion.css?v=1">
+    <script src="/js/navegacion.js?v=1" defer></script>
 </head>
 <body class="adsport-dashboard">
 
     <!-- BARRA SUPERIOR CONTINUA -->
     <header class="adsport-topbar">
-        <nav class="adsport-navbar" aria-label="Barra superior de administración">
-            <a href="/index.html" class="adsport-brand" aria-label="Inicio del panel ADSPORT">
+        <nav class="adsport-navbar adsport-navbar--regreso" aria-label="Barra superior de administración">
+            <div class="adsport-nav-marca">
+                <a href="/indexUsuario.html" class="adsport-volver" data-volver aria-label="Volver a la página anterior"><span class="adsport-volver__icono" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7" /></svg></span><span>VOLVER</span></a>
+                <a href="/index.html" class="adsport-brand" aria-label="Inicio del panel ADSPORT">
                 <span class="adsport-brand-name"><img src="/img/adsport-logo.svg" class="adsport-wordmark" alt="ADSPORT" width="114" height="34"></span>
                 <span class="adsport-brand-subtitle">ADMINISTRACIÓN DEL CLUB</span>
             </a>
+            </div>
 
             <div class="navbar-user">
                 <div class="user-avatar" aria-hidden="true">U</div>
