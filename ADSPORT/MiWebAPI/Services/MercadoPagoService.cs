@@ -159,9 +159,9 @@ public sealed class MercadoPagoService(HttpClient http, PagoClaseData data, IOpt
     private static string Campo(JsonElement json, string campo) => json.TryGetProperty(campo, out var valor) ? valor.ToString() : "";
     private static decimal ImportePagado(JsonElement orden)
     {
-        // Una orden recién creada puede omitir el total pagado o devolver null antes del checkout.
-        // En los demás estados se exige el importe: su ausencia nunca permite aprobar un pago.
-        if (Campo(orden, "status") == "created"
+        // Las órdenes sin pago pueden omitir el importe al crearse, vencer, cancelarse o fallar.
+        // Las aprobaciones y los reembolsos siguen requiriendo un importe explícito y válido.
+        if ((Campo(orden, "status") is "created" or "canceled" or "failed")
             && (!orden.TryGetProperty("total_paid_amount", out var pagado) || pagado.ValueKind == JsonValueKind.Null))
             return 0m;
         return Importe(orden, "total_paid_amount");

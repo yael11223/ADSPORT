@@ -1204,7 +1204,13 @@ img {
 
 @media (max-width: 1024px) {
     .reserva-container {
+        grid-template-columns: minmax(0, 1fr);
         gap: 40px;
+    }
+
+    .reserva-info,
+    .reserva-visual {
+        min-width: 0;
     }
 
     .stack-card-inner {
@@ -1331,12 +1337,20 @@ img {
     }
 
     .reserva-container {
-        grid-template-columns: 1fr;
         gap: 60px;
     }
 
     .reserva-info h2 {
-        font-size: clamp(60px, 12vw, 90px);
+        font-size: clamp(40px, 13vw, 90px);
+    }
+
+    .reserva-button {
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .reserva-button span {
+        flex-shrink: 0;
     }
 
     .reserva-visual-card {
