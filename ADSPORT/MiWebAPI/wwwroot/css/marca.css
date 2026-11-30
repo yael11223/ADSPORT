@@ -1,9 +1,0 @@
-/* El mismo archivo vectorial conserva la marca en todas las pantallas. */
-img.adsport-wordmark {
-    display: block;
-    width: 113.65px;
-    height: 34px;
-    max-width: 100%;
-    object-fit: contain;
-    flex-shrink: 0;
-}
