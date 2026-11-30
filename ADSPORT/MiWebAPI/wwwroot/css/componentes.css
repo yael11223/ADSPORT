@@ -978,6 +978,19 @@ a.user-dropdown__cerrar {
    RESPONSIVE
    ========================================== */
 
+.profile-header .nav-dropdown__menu,
+.profile-header .user-dropdown__menu {
+    translate: var(--menu-ajuste-x, 0px) 0;
+    max-height: var(--menu-alto-disponible, calc(100dvh - 28px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.profile-header .profile-nav .nav-dropdown__menu a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 768px) {
 
     .profile-header .user-dropdown__nombre {

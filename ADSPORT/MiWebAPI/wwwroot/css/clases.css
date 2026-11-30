@@ -49,10 +49,17 @@
         place-items: center;
         width: 28px;
         height: 28px;
+        flex: 0 0 28px;
         border-radius: 50%;
         background: var(--naranja);
         color: var(--blanco);
         font-size: 15px;
+        line-height: 1;
+        letter-spacing: 0;
+    }
+
+    .tenis-btn--secundario .btn-icono svg {
+        display: block;
     }
 
     .tenis-btn--secundario:hover {

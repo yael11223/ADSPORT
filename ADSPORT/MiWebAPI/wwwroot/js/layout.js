@@ -170,14 +170,37 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("menuUsuario")
         ].filter(Boolean);
 
+        function ajustarMenu(menu) {
+            if (!menu.open) return;
+            const panel = menu.querySelector(".nav-dropdown__menu, .user-dropdown__menu");
+            if (!panel) return;
+
+            panel.style.removeProperty("--menu-ajuste-x");
+            panel.style.removeProperty("--menu-alto-disponible");
+            const margen = 14;
+            const viewport = window.visualViewport;
+            const izquierda = viewport?.offsetLeft || 0;
+            const derecha = izquierda + (viewport?.width || document.documentElement.clientWidth);
+            const abajo = (viewport?.offsetTop || 0) + (viewport?.height || document.documentElement.clientHeight);
+            const rect = panel.getBoundingClientRect();
+            const ajuste = Math.max(izquierda + margen - rect.left, Math.min(0, derecha - margen - rect.right));
+            panel.style.setProperty("--menu-ajuste-x", `${ajuste}px`);
+            panel.style.setProperty("--menu-alto-disponible", `${Math.max(0, abajo - rect.top - margen)}px`);
+        }
+
         menus.forEach(menu => {
             menu.addEventListener("toggle", () => {
                 if (!menu.open) return;
                 menus.forEach(otroMenu => {
                     if (otroMenu !== menu) otroMenu.open = false;
                 });
+                ajustarMenu(menu);
             });
         });
+
+        const ajustarMenusAbiertos = () => menus.forEach(ajustarMenu);
+        window.addEventListener("resize", ajustarMenusAbiertos);
+        window.visualViewport?.addEventListener("resize", ajustarMenusAbiertos);
 
         document.addEventListener("click", evento => {
             menus.forEach(menu => {
